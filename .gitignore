@@ -1,0 +1,14 @@
+# Dependencies
+/node_modules/
+/vendor/
+
+# Build output (built from source via `npm run build`; see README)
+/assets/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
+
+# Local by WP Engine / WP runtime artifacts
+wp-config.php

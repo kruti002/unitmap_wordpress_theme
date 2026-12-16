@@ -1,0 +1,28 @@
+{% extends "base.twig" %}
+
+{% block content %}
+	<nav class="breadcrumb" aria-label="{{ __('Breadcrumb', 'unitmap') }}">
+		<a href="{{ site.url }}">{{ __('All units', 'unitmap') }}</a>
+	</nav>
+
+	<h1>{{ floor.name ?? __('Floor', 'unitmap') }}</h1>
+
+	<div class="property-layout">
+		<section class="property-map" aria-labelledby="map-heading">
+			<h2 id="map-heading" class="screen-reader-text">{{ __('Floor plan', 'unitmap') }}</h2>
+			{% include "partials/svg-map.twig" %}
+			{% include "partials/map-legend.twig" %}
+		</section>
+
+		<section class="property-list" aria-labelledby="list-heading">
+			<h2 id="list-heading">{{ __('Units on this floor', 'unitmap') }}</h2>
+			<div class="unit-grid">
+				{% for unit in units %}
+					{% include "partials/unit-card.twig" with { unit: unit } %}
+				{% else %}
+					<p>{{ __('No units on this floor yet.', 'unitmap') }}</p>
+				{% endfor %}
+			</div>
+		</section>
+	</div>
+{% endblock %}

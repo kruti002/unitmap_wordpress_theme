@@ -1,0 +1,45 @@
+{% extends "base.twig" %}
+
+{% block head %}
+	<meta name="description" content="{{ unit.title }} — {{ unit.beds }} bed, {{ unit.baths }} bath, {{ unit.square_feet }} sq ft at ${{ unit.rent|number_format }}/mo. {{ unit.avail_label }}.">
+	<meta property="og:title" content="{{ unit.title }} — {{ site_name }}">
+	<meta property="og:description" content="{{ unit.beds }} bed, {{ unit.baths }} bath, {{ unit.square_feet }} sq ft, ${{ unit.rent|number_format }}/mo.">
+	<meta property="og:type" content="website">
+{% endblock %}
+
+{% block content %}
+	<nav class="breadcrumb" aria-label="{{ __('Breadcrumb', 'unitmap') }}">
+		<a href="{{ site.url }}">{{ __('All units', 'unitmap') }}</a>
+		{% for term in floor_terms %}
+			&rsaquo; <a href="{{ function('get_term_link', term) }}">{{ term.name }}</a>
+		{% endfor %}
+	</nav>
+
+	<article class="unit-detail">
+		<header class="unit-detail__header">
+			<h1>{{ unit.title }}</h1>
+			<p class="unit-detail__status unit-detail__status--{{ unit.availability }}">
+				<span class="status-dot" aria-hidden="true"></span>
+				<span class="status-text">{{ unit.avail_label }}</span>
+			</p>
+		</header>
+
+		{% if floor_plan_image_id %}
+			<figure class="unit-detail__figure">
+				{{ function('wp_get_attachment_image', floor_plan_image_id, 'large', false, { loading: 'lazy', decoding: 'async', class: 'unit-detail__image', alt: unit.title ~ ' floor plan' }) }}
+				<figcaption>{{ __('Floor plan', 'unitmap') }}</figcaption>
+			</figure>
+		{% endif %}
+
+		<dl class="unit-detail__specs">
+			<div><dt>{{ __('Bedrooms', 'unitmap') }}</dt><dd>{{ unit.beds }}</dd></div>
+			<div><dt>{{ __('Bathrooms', 'unitmap') }}</dt><dd>{{ unit.baths }}</dd></div>
+			<div><dt>{{ __('Square feet', 'unitmap') }}</dt><dd>{{ unit.square_feet|number_format }}</dd></div>
+			<div><dt>{{ __('Rent', 'unitmap') }}</dt><dd>${{ unit.rent|number_format }}/mo</dd></div>
+		</dl>
+
+		{% if post.content %}
+			<div class="unit-detail__content">{{ post.content }}</div>
+		{% endif %}
+	</article>
+{% endblock %}

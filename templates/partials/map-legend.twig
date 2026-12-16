@@ -1,0 +1,9 @@
+{# Reusable availability legend. Expects `legend` array of {state, label}. #}
+<ul class="map-legend" aria-label="{{ __('Availability legend', 'unitmap') }}">
+	{% for item in legend %}
+		<li class="map-legend__item map-legend__item--{{ item.state }}">
+			<span class="map-legend__swatch" aria-hidden="true"></span>
+			<span class="map-legend__label">{{ item.label }}</span>
+		</li>
+	{% endfor %}
+</ul>

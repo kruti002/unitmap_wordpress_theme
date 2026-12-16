@@ -1,0 +1,28 @@
+{% extends "base.twig" %}
+
+{% block content %}
+	<section class="property-intro">
+		<h1>{{ __('Available apartments', 'unitmap') }}</h1>
+		<p>{{ __('Explore the floor plan. Filter by bedrooms, rent, and move-in date.', 'unitmap') }}</p>
+	</section>
+
+	{% include "partials/filter-bar.twig" %}
+
+	<div class="property-layout">
+		<section class="property-map" aria-labelledby="map-heading">
+			<h2 id="map-heading" class="screen-reader-text">{{ __('Floor plan', 'unitmap') }}</h2>
+			{% include "partials/svg-map.twig" %}
+			{% include "partials/map-legend.twig" %}
+		</section>
+
+		<section class="property-list" aria-labelledby="list-heading">
+			<h2 id="list-heading">{{ __('Units', 'unitmap') }} <span id="unit-count">({{ units|length }})</span></h2>
+			<div class="unit-grid" id="unit-grid">
+				{% for unit in units %}
+					{% include "partials/unit-card.twig" with { unit: unit } %}
+				{% endfor %}
+			</div>
+			<p class="unit-grid__empty" id="unit-empty" hidden>{{ __('No units match these filters.', 'unitmap') }}</p>
+		</section>
+	</div>
+{% endblock %}

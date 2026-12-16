@@ -1,0 +1,27 @@
+{# Reusable filter bar. Vanilla JS reads these and calls the REST route. #}
+<form class="filter-bar" id="unit-filter" aria-label="{{ __('Filter units', 'unitmap') }}">
+	<div class="filter-bar__field">
+		<label for="filter-beds">{{ __('Bedrooms (min)', 'unitmap') }}</label>
+		<select id="filter-beds" name="beds">
+			<option value="">{{ __('Any', 'unitmap') }}</option>
+			<option value="0">{{ __('Studio', 'unitmap') }}</option>
+			<option value="1">1+</option>
+			<option value="2">2+</option>
+			<option value="3">3+</option>
+		</select>
+	</div>
+
+	<div class="filter-bar__field">
+		<label for="filter-max-rent">{{ __('Max rent', 'unitmap') }}</label>
+		<input type="number" id="filter-max-rent" name="max_rent" min="0" step="50" inputmode="numeric" placeholder="2000">
+	</div>
+
+	<div class="filter-bar__field">
+		<label for="filter-available-after">{{ __('Available after', 'unitmap') }}</label>
+		<input type="date" id="filter-available-after" name="available_after">
+	</div>
+
+	<button type="reset" class="filter-bar__reset">{{ __('Clear', 'unitmap') }}</button>
+
+	<p class="filter-bar__status" id="filter-status" role="status" aria-live="polite"></p>
+</form>

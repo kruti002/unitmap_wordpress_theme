@@ -1,0 +1,32 @@
+<!doctype html>
+<html {{ site.language_attributes }}>
+<head>
+	<meta charset="{{ site.charset }}">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	{% block head %}{% endblock %}
+	{{ function('wp_head') }}
+</head>
+<body class="{{ body_class }}" data-rest-url="{{ rest_url }}">
+	<a class="skip-link" href="#main">{{ __('Skip to content', 'unitmap') }}</a>
+
+	<header class="site-header">
+		<div class="wrap">
+			<a class="site-title" href="{{ site.url }}">{{ site_name }}</a>
+		</div>
+	</header>
+
+	<main id="main" class="site-main" tabindex="-1">
+		<div class="wrap">
+			{% block content %}{% endblock %}
+		</div>
+	</main>
+
+	<footer class="site-footer">
+		<div class="wrap">
+			<p>&copy; {{ 'now'|date('Y') }} {{ site_name }}</p>
+		</div>
+	</footer>
+
+	{{ function('wp_footer') }}
+</body>
+</html>

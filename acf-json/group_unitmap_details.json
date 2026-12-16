@@ -1,0 +1,94 @@
+{
+    "key": "group_unitmap_details",
+    "title": "Unit Details",
+    "fields": [
+        {
+            "key": "field_unitmap_beds",
+            "label": "Bedrooms",
+            "name": "beds",
+            "type": "number",
+            "instructions": "Number of bedrooms (0 for studio).",
+            "required": 1,
+            "default_value": 1,
+            "min": 0,
+            "step": 1
+        },
+        {
+            "key": "field_unitmap_baths",
+            "label": "Bathrooms",
+            "name": "baths",
+            "type": "number",
+            "instructions": "Number of bathrooms (0.5 steps allowed).",
+            "required": 1,
+            "default_value": 1,
+            "min": 0,
+            "step": 0.5
+        },
+        {
+            "key": "field_unitmap_square_feet",
+            "label": "Square feet",
+            "name": "square_feet",
+            "type": "number",
+            "required": 1,
+            "min": 0,
+            "step": 1
+        },
+        {
+            "key": "field_unitmap_rent",
+            "label": "Monthly rent",
+            "name": "rent",
+            "type": "number",
+            "instructions": "Monthly rent in whole dollars.",
+            "required": 1,
+            "min": 0,
+            "step": 1
+        },
+        {
+            "key": "field_unitmap_availability_date",
+            "label": "Availability date",
+            "name": "availability_date",
+            "type": "date_picker",
+            "instructions": "Date the unit becomes available. Leave empty for leased units.",
+            "required": 0,
+            "display_format": "F j, Y",
+            "return_format": "Ymd",
+            "first_day": 0
+        },
+        {
+            "key": "field_unitmap_floor_plan_image",
+            "label": "Floor-plan image",
+            "name": "floor_plan_image",
+            "type": "image",
+            "instructions": "Per-unit floor-plan image.",
+            "required": 0,
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all"
+        },
+        {
+            "key": "field_unitmap_map_shape_id",
+            "label": "Map shape ID",
+            "name": "map_shape_id",
+            "type": "text",
+            "instructions": "ID of this unit's shape in the floor-plan SVG. Defaults to unit-{postID} if empty.",
+            "required": 0
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "unit"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "description": "Beds, baths, square feet, rent, availability and floor-plan image for a unit.",
+    "modified": 1700000000
+}

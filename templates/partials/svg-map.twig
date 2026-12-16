@@ -1,0 +1,27 @@
+{#
+  Inline SVG floor plan. Each unit is a <g> with a focusable shape.
+  Availability drives the CSS class; JS repaints these on filter.
+  For the demo, units are laid out in a simple grid from `units`.
+#}
+<div class="svg-map" role="group" aria-label="{{ __('Interactive floor plan', 'unitmap') }}">
+	<svg viewBox="0 0 600 400" class="svg-map__canvas" xmlns="http://www.w3.org/2000/svg">
+		{% for unit in units %}
+			{% set col = loop.index0 % 4 %}
+			{% set row = (loop.index0 // 4) %}
+			{% set x = 20 + col * 145 %}
+			{% set y = 20 + row * 120 %}
+			<g class="unit-shape"
+			   data-unit-id="{{ unit.id }}"
+			   data-shape-id="{{ unit.shape_id }}"
+			   data-availability="{{ unit.availability }}"
+			   data-permalink="{{ unit.permalink }}"
+			   role="link"
+			   tabindex="0"
+			   aria-label="{{ unit.aria_label }}">
+				<rect class="unit-shape__rect" x="{{ x }}" y="{{ y }}" width="125" height="100" rx="6"></rect>
+				<text class="unit-shape__label" x="{{ x + 62 }}" y="{{ y + 45 }}" text-anchor="middle">{{ unit.title }}</text>
+				<text class="unit-shape__sub" x="{{ x + 62 }}" y="{{ y + 68 }}" text-anchor="middle">{{ unit.beds }} bd &middot; ${{ unit.rent|number_format }}</text>
+			</g>
+		{% endfor %}
+	</svg>
+</div>
