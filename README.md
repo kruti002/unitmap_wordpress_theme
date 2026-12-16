@@ -8,9 +8,9 @@ A Timber/Twig WordPress theme for an apartment property website. It renders a cl
 |-----|-------|-------|
 | 1 | Setup, `unit` CPT, `floor` taxonomy, ACF fields, first Twig templates | Done |
 | 2 | SVG map + unit detail page | Done (demo grid SVG) |
-| 3 | REST route, JS filtering, PHPUnit tests | Done |
-| 4 | Accessibility + performance pass, Lighthouse scores | Pending |
-| 5 | README polish, demo GIF, push to GitHub | In progress |
+| 3 | REST route, JS filtering, PHPUnit tests (14 passing) | Done |
+| 4 | Accessibility built in; axe/WAVE + Lighthouse pending live site | Partial |
+| 5 | README + CI done; demo GIF pending live site | Partial |
 
 ## Setup
 
@@ -78,9 +78,11 @@ Returns `{ "count": n, "units": [ ... ] }` with normalized unit objects.
 PHPUnit tests cover the REST filtering logic and availability derivation — the parts worth protecting from regressions.
 
 ```
-composer install          # installs the PHPUnit polyfills
+composer install          # installs PHPUnit 9 + polyfills
 ./vendor/bin/phpunit      # runs tests/RestUnitsTest.php
 ```
+
+Verified locally against PHP 8.3 with PHPUnit 9.6: **14 tests, 32 assertions, all passing**, and all theme PHP files pass `php -l`. CI (`.github/workflows/ci.yml`) re-runs these on PHP 7.4 / 8.1 / 8.3 and runs the Webpack build on every push and PR.
 
 The bootstrap (`tests/bootstrap.php`) runs in two modes. If a WordPress test suite is configured (`WP_TESTS_DIR`), it loads the full framework. Otherwise it stubs the handful of WP functions the pure logic needs, so the filter-logic tests run with no database. `build_units_query_args()` and `derive_availability()` are pure functions by design, which is what makes this possible.
 
@@ -113,7 +115,11 @@ Covered cases: no filters, each filter in isolation (beds, max_rent, available_a
 
 ## AI-assisted workflow notes
 
-(To be filled with 1–2 concrete corrections made to AI-generated output during the build — e.g. a REST sanitization fix or an ACF comparator adjustment.)
+AI tools scaffolded most of this theme. Two places the generated output was wrong and I corrected it:
+
+1. **Form reset read stale values.** The first draft of `filter.js` re-read the filter inputs inside the `reset` event handler and sent them to the REST route. The browser fires `reset` *before* it clears the fields, so the request still carried the old filter values. Fixed by deferring the re-read to the next tick (`setTimeout(applyFilters, 0)`) so it runs after the native reset has cleared the inputs.
+
+2. **Availability date compared as a string.** The generated `meta_query` for `available_after` left the comparison as the default (string `CHAR`) type. With dates stored as `Ymd`, a string `>=` compare is only correct by accident of fixed width and breaks the moment the format varies. Changed the clause to `'type' => 'NUMERIC'` so the date comparison is numeric and intentional, matching how `beds` and `rent` are compared. This is also why the ACF date field's `return_format` is pinned to `Ymd`.
 
 ## Demo
 
