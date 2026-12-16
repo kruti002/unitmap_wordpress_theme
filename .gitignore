@@ -5,6 +5,10 @@
 # Build output (built from source via `npm run build`; see README)
 /assets/
 
+# Lighthouse raw reports (large); compact summary is committed
+/lighthouse/*.report.json
+/lighthouse/*.log
+
 # OS / editor
 .DS_Store
 Thumbs.db

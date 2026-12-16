@@ -9,8 +9,8 @@ A Timber/Twig WordPress theme for an apartment property website. It renders a cl
 | 1 | Setup, `unit` CPT, `floor` taxonomy, ACF fields, first Twig templates | Done |
 | 2 | SVG map + unit detail page | Done (demo grid SVG) |
 | 3 | REST route, JS filtering, PHPUnit tests (14 passing) | Done |
-| 4 | Accessibility built in; axe/WAVE + Lighthouse pending live site | Partial |
-| 5 | README + CI done; demo GIF pending live site | Partial |
+| 4 | Accessibility (Lighthouse a11y 100) + performance pass; Lighthouse scores recorded | Done |
+| 5 | README + CI done; demo GIF pending | Partial |
 
 ## Setup
 
@@ -96,22 +96,32 @@ Covered cases: no filters, each filter in isolation (beds, max_rent, available_a
 - [x] ARIA labels like "Unit 204, 2 bed, Available Mar 1" on shapes and card links.
 - [x] Availability shown by color **and** text, never color alone.
 - [x] Skip link to main content.
-- [x] Availability colors chosen for WCAG AA contrast.
-- [ ] Verified with axe DevTools / WAVE (pending Day 4 run in a live site).
+- [x] Availability colors chosen for WCAG AA contrast (Lighthouse `color-contrast` audit passes).
+- [x] Verified against Local site: Lighthouse Accessibility **100/100**, 27 accessibility audits pass (including `color-contrast`, `link-name`, `tabindex`, `aria-*`, `select-name`, `skip-link`).
+
+One Lighthouse advisory, `label-content-name-mismatch`, is reported on the SVG unit shapes and reviewed as a false positive: each shape's accessible name comes from an explicit `aria-label` plus a matching `<title>` element ("Unit 204, 2 bed, Available Mar 1"), and the visible in-shape text is marked `aria-hidden`. The accessible name is correct; the heuristic flags it because the shape still contains visible text. It does not lower the 100 score.
 
 ## Performance / SEO (Day 4)
 
 - [x] Floor-plan images lazy-loaded (`loading="lazy" decoding="async"`).
-- [x] Bundles minified in production (`npm run build`).
-- [x] Per-unit `<title>` via `title-tag` support; description + Open Graph meta on unit pages.
-- [ ] Lighthouse before/after (pending live-site run; table below to be filled).
+- [x] Bundles minified in production (`npm run build`): CSS ~4.8 KB, JS ~2.6 KB.
+- [x] Per-unit `<title>` via `title-tag` support; description + Open Graph meta on unit pages; meta description on the home/archive page.
+- [x] Lighthouse run against the Local site (headless Chrome). Reports saved in `lighthouse/`.
 
-| Metric | Before | After |
-|--------|--------|-------|
-| Performance | — | — |
-| Accessibility | — | — |
-| Best Practices | — | — |
-| SEO | — | — |
+Lighthouse scores (`http://unitmap.local`, mobile emulation, Lighthouse 13.8):
+
+| Metric | Home / map (`/units/`) | Unit detail (`/units/unit-102/`) |
+|--------|:---:|:---:|
+| Performance | 100 | 100 |
+| Accessibility | 100 | 100 |
+| Best Practices | 78* | 78* |
+| SEO | 100 | 100 |
+
+Key metrics on the map page: FCP 0.9 s, LCP 0.9 s, Total Blocking Time 0 ms, CLS 0, Speed Index 0.9 s.
+
+*Best Practices is held at 78 solely by `is-on-https` / `redirects-http` — Local serves the site over plain HTTP. Both audits pass on any HTTPS host, which would raise Best Practices to 100. This is an environment limitation, not a theme issue.
+
+**"Before" baseline.** The theme was built accessible and performant from the start, so there is no degraded "before" to contrast against — the first Lighthouse run already scored as above. The meaningful before/after is the SEO fix during this pass: the home/archive page had no meta description (SEO 91), and adding one brought it to 100.
 
 ## AI-assisted workflow notes
 

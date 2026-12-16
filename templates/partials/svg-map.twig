@@ -18,9 +18,10 @@
 			   role="link"
 			   tabindex="0"
 			   aria-label="{{ unit.aria_label }}">
+				<title>{{ unit.aria_label }}</title>
 				<rect class="unit-shape__rect" x="{{ x }}" y="{{ y }}" width="125" height="100" rx="6"></rect>
-				<text class="unit-shape__label" x="{{ x + 62 }}" y="{{ y + 45 }}" text-anchor="middle">{{ unit.title }}</text>
-				<text class="unit-shape__sub" x="{{ x + 62 }}" y="{{ y + 68 }}" text-anchor="middle">{{ unit.beds }} bd &middot; ${{ unit.rent|number_format }}</text>
+				<text class="unit-shape__label" x="{{ x + 62 }}" y="{{ y + 45 }}" text-anchor="middle" aria-hidden="true">{{ unit.title }}</text>
+				<text class="unit-shape__sub" x="{{ x + 62 }}" y="{{ y + 68 }}" text-anchor="middle" aria-hidden="true">{{ unit.beds }} bd &middot; ${{ unit.rent|number_format }}</text>
 			</g>
 		{% endfor %}
 	</svg>

@@ -1,5 +1,9 @@
 {% extends "base.twig" %}
 
+{% block head %}
+	<meta name="description" content="{{ __('Browse available apartments on an interactive floor plan. Filter by bedrooms, rent, and move-in date.', 'unitmap') }}">
+{% endblock %}
+
 {% block content %}
 	<section class="property-intro">
 		<h1>{{ __('Available apartments', 'unitmap') }}</h1>

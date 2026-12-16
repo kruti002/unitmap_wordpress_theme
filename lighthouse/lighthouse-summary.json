@@ -1,0 +1,16 @@
+﻿[
+    {
+        "page":  "/units/ (home + map)",
+        "Performance":  100,
+        "Accessibility":  100,
+        "Best Practices":  78,
+        "SEO":  100
+    },
+    {
+        "page":  "/units/unit-102/ (detail)",
+        "Performance":  100,
+        "Accessibility":  100,
+        "Best Practices":  78,
+        "SEO":  100
+    }
+]
