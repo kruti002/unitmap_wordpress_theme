@@ -1,4 +1,4 @@
-# Dependencies
+# Dependencies (installed via composer install / npm ci; lockfiles ARE committed)
 /node_modules/
 /vendor/
 

@@ -4,7 +4,7 @@
 		<h3 class="unit-card__title">{{ unit.title }}</h3>
 	</a>
 	<p class="unit-card__specs">
-		{{ unit.beds }} {{ 'bed'|trans }} &middot; {{ unit.baths }} {{ 'bath'|trans }} &middot; {{ unit.square_feet }} {{ 'sq ft'|trans }}
+		{{ unit.beds }} {{ __('bed', 'unitmap') }} &middot; {{ unit.baths }} {{ __('bath', 'unitmap') }} &middot; {{ unit.square_feet }} {{ __('sq ft', 'unitmap') }}
 	</p>
 	<p class="unit-card__rent">${{ unit.rent|number_format }}/mo</p>
 	<p class="unit-card__status unit-card__status--{{ unit.availability }}">
