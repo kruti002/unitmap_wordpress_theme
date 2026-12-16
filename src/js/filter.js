@@ -73,11 +73,11 @@ export function initFilter() {
     const sqft = Number(unit.square_feet).toLocaleString();
     return `
       <article class="unit-card" data-unit-id="${unit.id}" data-availability="${esc(unit.availability)}">
-        <a class="unit-card__link" href="${esc(unit.permalink)}" aria-label="${esc(unit.aria_label)}">
-          <h3 class="unit-card__title">${esc(unit.title)}</h3>
-        </a>
+        <h3 class="unit-card__title">
+          <a class="unit-card__link" href="${esc(unit.permalink)}" aria-label="${esc(unit.aria_label)}">${esc(unit.title)}</a>
+        </h3>
         <p class="unit-card__specs">${unit.beds} bed · ${unit.baths} bath · ${sqft} sq ft</p>
-        <p class="unit-card__rent">$${rent}/mo</p>
+        <p class="unit-card__rent">$${rent}<span> /mo</span></p>
         <p class="unit-card__status unit-card__status--${esc(unit.availability)}">
           <span class="status-dot" aria-hidden="true"></span>
           <span class="status-text">${esc(unit.avail_label)}</span>

@@ -1,12 +1,12 @@
 {# Reusable unit card. Expects `unit` (normalized array). #}
 <article class="unit-card" data-unit-id="{{ unit.id }}" data-availability="{{ unit.availability }}">
-	<a class="unit-card__link" href="{{ unit.permalink }}" aria-label="{{ unit.aria_label }}">
-		<h3 class="unit-card__title">{{ unit.title }}</h3>
-	</a>
+	<h3 class="unit-card__title">
+		<a class="unit-card__link" href="{{ unit.permalink }}" aria-label="{{ unit.aria_label }}">{{ unit.title }}</a>
+	</h3>
 	<p class="unit-card__specs">
-		{{ unit.beds }} {{ __('bed', 'unitmap') }} &middot; {{ unit.baths }} {{ __('bath', 'unitmap') }} &middot; {{ unit.square_feet }} {{ __('sq ft', 'unitmap') }}
+		{{ unit.beds }} {{ __('bed', 'unitmap') }} &middot; {{ unit.baths }} {{ __('bath', 'unitmap') }} &middot; {{ unit.square_feet|number_format }} {{ __('sq ft', 'unitmap') }}
 	</p>
-	<p class="unit-card__rent">${{ unit.rent|number_format }}/mo</p>
+	<p class="unit-card__rent">${{ unit.rent|number_format }}<span> /mo</span></p>
 	<p class="unit-card__status unit-card__status--{{ unit.availability }}">
 		<span class="status-dot" aria-hidden="true"></span>
 		<span class="status-text">{{ unit.avail_label }}</span>

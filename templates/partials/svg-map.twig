@@ -3,13 +3,16 @@
   Availability drives the CSS class; JS repaints these on filter.
   For the demo, units are laid out in a simple grid from `units`.
 #}
+{% set cols = 4 %}
+{% set rows = (units|length / cols)|round(0, 'ceil') %}
+{% set vb_height = 20 + rows * 125 %}
 <div class="svg-map" role="group" aria-label="{{ __('Interactive floor plan', 'unitmap') }}">
-	<svg viewBox="0 0 600 400" class="svg-map__canvas" xmlns="http://www.w3.org/2000/svg">
+	<svg viewBox="0 0 600 {{ vb_height }}" class="svg-map__canvas" xmlns="http://www.w3.org/2000/svg">
 		{% for unit in units %}
-			{% set col = loop.index0 % 4 %}
-			{% set row = (loop.index0 // 4) %}
+			{% set col = loop.index0 % cols %}
+			{% set row = (loop.index0 // cols) %}
 			{% set x = 20 + col * 145 %}
-			{% set y = 20 + row * 120 %}
+			{% set y = 20 + row * 125 %}
 			<g class="unit-shape"
 			   data-unit-id="{{ unit.id }}"
 			   data-shape-id="{{ unit.shape_id }}"
@@ -19,9 +22,9 @@
 			   tabindex="0"
 			   aria-label="{{ unit.aria_label }}">
 				<title>{{ unit.aria_label }}</title>
-				<rect class="unit-shape__rect" x="{{ x }}" y="{{ y }}" width="125" height="100" rx="6"></rect>
-				<text class="unit-shape__label" x="{{ x + 62 }}" y="{{ y + 45 }}" text-anchor="middle" aria-hidden="true">{{ unit.title }}</text>
-				<text class="unit-shape__sub" x="{{ x + 62 }}" y="{{ y + 68 }}" text-anchor="middle" aria-hidden="true">{{ unit.beds }} bd &middot; ${{ unit.rent|number_format }}</text>
+				<rect class="unit-shape__rect" x="{{ x }}" y="{{ y }}" width="125" height="105" rx="10"></rect>
+				<text class="unit-shape__label" x="{{ x + 62 }}" y="{{ y + 48 }}" text-anchor="middle" aria-hidden="true">{{ unit.title }}</text>
+				<text class="unit-shape__sub" x="{{ x + 62 }}" y="{{ y + 70 }}" text-anchor="middle" aria-hidden="true">{{ unit.beds }} bd &middot; ${{ unit.rent|number_format }}</text>
 			</g>
 		{% endfor %}
 	</svg>
