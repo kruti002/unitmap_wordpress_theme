@@ -17,6 +17,15 @@
 	<header class="site-header">
 		<div class="wrap">
 			<a class="site-title" href="{{ site.url }}">{{ site_name }}</a>
+			{% if nav %}
+				<nav class="site-nav" aria-label="{{ __('Primary', 'unitmap') }}">
+					<ul>
+						{% for item in nav %}
+							<li><a href="{{ item.url }}"{% if item.current %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+						{% endfor %}
+					</ul>
+				</nav>
+			{% endif %}
 		</div>
 	</header>
 

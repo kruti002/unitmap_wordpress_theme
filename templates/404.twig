@@ -1,0 +1,12 @@
+{% extends "base.twig" %}
+
+{% block content %}
+	<section class="error-404">
+		<p class="eyebrow">{{ __('404', 'unitmap') }}</p>
+		<h1>{{ __('Page not found', 'unitmap') }}</h1>
+		<p class="property-intro__lede">{{ __('The page you were looking for has moved or never existed. Let’s get you back to the units.', 'unitmap') }}</p>
+		<p>
+			<a class="btn btn--primary" href="{{ site.url }}/units/">{{ __('Browse all units', 'unitmap') }} {% include "partials/icon.twig" with { name: 'arrow' } %}</a>
+		</p>
+	</section>
+{% endblock %}

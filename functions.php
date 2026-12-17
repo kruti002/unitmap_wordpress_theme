@@ -33,7 +33,10 @@ require_once UNITMAP_DIR . '/inc/rest.php';
 require_once UNITMAP_DIR . '/inc/controllers/class-base-controller.php';
 require_once UNITMAP_DIR . '/inc/controllers/class-home-controller.php';
 require_once UNITMAP_DIR . '/inc/controllers/class-floor-controller.php';
+require_once UNITMAP_DIR . '/inc/controllers/class-floors-controller.php';
 require_once UNITMAP_DIR . '/inc/controllers/class-unit-controller.php';
+require_once UNITMAP_DIR . '/inc/controllers/class-page-controller.php';
+require_once UNITMAP_DIR . '/inc/routes.php';
 
 /**
  * Theme setup.
@@ -43,6 +46,12 @@ function unitmap_setup() {
 	add_theme_support( 'post-thumbnails' );
 	add_theme_support( 'html5', array( 'script', 'style', 'navigation-widgets' ) );
 	add_theme_support( 'automatic-feed-links' );
+
+	register_nav_menus(
+		array(
+			'primary' => __( 'Primary menu', 'unitmap' ),
+		)
+	);
 }
 add_action( 'after_setup_theme', 'unitmap_setup' );
 

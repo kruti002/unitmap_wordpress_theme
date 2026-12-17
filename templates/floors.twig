@@ -1,0 +1,32 @@
+{% extends "base.twig" %}
+
+{% block head %}
+	<meta name="description" content="{{ __('Browse apartments by floor. See how many units are available on each floor and the lowest rent.', 'unitmap') }}">
+{% endblock %}
+
+{% block content %}
+	<section class="property-intro">
+		<p class="eyebrow">{{ __('By floor', 'unitmap') }}</p>
+		<h1>{{ __('Floors', 'unitmap') }}</h1>
+		<p class="property-intro__lede">{{ __('Choose a floor to see its units on the interactive plan. Each floor shows how many homes are available now and the lowest current rent.', 'unitmap') }}</p>
+	</section>
+
+	<div class="floor-grid">
+		{% for floor in floors %}
+			<a class="floor-card" href="{{ floor.url }}">
+				<div class="floor-card__top">
+					<span class="floor-card__icon">{% include "partials/icon.twig" with { name: 'floor' } %}</span>
+					<h2 class="floor-card__name">{{ floor.name }}</h2>
+				</div>
+				<dl class="floor-card__stats">
+					<div><dt>{{ __('Units', 'unitmap') }}</dt><dd>{{ floor.total }}</dd></div>
+					<div><dt>{{ __('Available', 'unitmap') }}</dt><dd>{{ floor.available }}</dd></div>
+					<div><dt>{{ __('From', 'unitmap') }}</dt><dd>{{ floor.min_rent ? '$' ~ floor.min_rent|number_format : '—' }}</dd></div>
+				</dl>
+				<span class="floor-card__cta">{{ __('View floor plan', 'unitmap') }} {% include "partials/icon.twig" with { name: 'arrow' } %}</span>
+			</a>
+		{% else %}
+			<p>{{ __('No floors have been set up yet.', 'unitmap') }}</p>
+		{% endfor %}
+	</div>
+{% endblock %}

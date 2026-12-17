@@ -1,0 +1,37 @@
+{% extends "base.twig" %}
+
+{% block head %}
+	<meta name="description" content="{{ page_title }} — {{ site_name }}. An apartment community with an interactive floor plan and real-time availability.">
+{% endblock %}
+
+{% block content %}
+	<section class="property-intro">
+		<p class="eyebrow">{{ __('The property', 'unitmap') }}</p>
+		<h1>{{ page_title ?: __('About', 'unitmap') }}</h1>
+	</section>
+
+	<div class="about-layout">
+		<div class="about-main">
+			{% if page_content %}
+				<div class="page__content">{{ page_content|raw }}</div>
+			{% else %}
+				<p>{{ __('UnitMap is a demo apartment community. Explore the interactive floor plan, filter by bedrooms, rent, and move-in date, and compare homes side by side.', 'unitmap') }}</p>
+			{% endif %}
+
+			<ul class="feature-list">
+				<li>{% include "partials/icon.twig" with { name: 'floor' } %} {{ __('Interactive, keyboard-accessible floor plan', 'unitmap') }}</li>
+				<li>{% include "partials/icon.twig" with { name: 'money' } %} {{ __('Live availability and transparent pricing', 'unitmap') }}</li>
+				<li>{% include "partials/icon.twig" with { name: 'calendar' } %} {{ __('Filter by move-in date', 'unitmap') }}</li>
+			</ul>
+		</div>
+
+		<aside class="about-aside">
+			<div class="info-card">
+				<h2>{{ __('Visit us', 'unitmap') }}</h2>
+				<p class="info-card__row">{% include "partials/icon.twig" with { name: 'floor' } %} 123 Market Street, Suite 100</p>
+				<p class="info-card__row">{% include "partials/icon.twig" with { name: 'calendar' } %} {{ __('Tours daily, 9am–6pm', 'unitmap') }}</p>
+				<a class="btn btn--primary" href="{{ site.url }}/contact/">{{ __('Request a tour', 'unitmap') }} {% include "partials/icon.twig" with { name: 'arrow' } %}</a>
+			</div>
+		</aside>
+	</div>
+{% endblock %}
