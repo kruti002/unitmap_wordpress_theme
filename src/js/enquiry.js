@@ -1,22 +1,40 @@
 /**
- * Contact / tour-request form. Submits to the enquiry REST route with the
- * nonce header, shows per-field validation errors from the server (and a
- * quick client-side pass), and announces the result.
+ * Tour-request / enquiry forms. Supports multiple forms on a page
+ * (e.g. the Contact page and an embedded form on a unit detail page).
+ *
+ * Each form carries data-enquiry-form, data-endpoint, data-nonce.
+ * Error <p>s carry data-error="<field>"; the status <p> carries data-status.
+ * aria-describedby is wired up per instance so ids stay unique.
  */
 
-export function initEnquiry() {
-  const form = document.getElementById('enquiry-form');
-  if (!form) return;
+let instanceSeq = 0;
 
+export function initEnquiry() {
+  const forms = document.querySelectorAll('[data-enquiry-form]');
+  forms.forEach((form) => setupForm(form));
+}
+
+function setupForm(form) {
   const endpoint = form.getAttribute('data-endpoint');
   const nonce = form.getAttribute('data-nonce');
-  const statusEl = document.getElementById('enquiry-status');
+  const statusEl = form.querySelector('[data-status]');
   const submitBtn = form.querySelector('[type="submit"]');
+  const uid = `enq-${(instanceSeq += 1)}`;
+
+  // Associate each input with its error node for screen readers.
+  form.querySelectorAll('[data-error]').forEach((errEl) => {
+    const field = errEl.getAttribute('data-error');
+    const input = form.querySelector(`[name="${field}"]`);
+    const errId = `${uid}-err-${field}`;
+    errEl.id = errId;
+    if (input) input.setAttribute('aria-describedby', errId);
+  });
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     clearErrors();
     statusEl.textContent = '';
+    statusEl.className = 'enquiry-form__status';
 
     const payload = {
       name: form.name.value.trim(),
@@ -25,7 +43,6 @@ export function initEnquiry() {
       unit: Number(form.unit.value) || 0,
     };
 
-    // Client-side first pass (server validates again authoritatively).
     const localErrors = validate(payload);
     if (Object.keys(localErrors).length) {
       showErrors(localErrors);
@@ -36,10 +53,7 @@ export function initEnquiry() {
     try {
       const res = await fetch(endpoint, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'X-WP-Nonce': nonce,
-        },
+        headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': nonce },
         body: JSON.stringify(payload),
       });
       const data = await res.json();
@@ -75,9 +89,9 @@ export function initEnquiry() {
   function showErrors(errors) {
     let firstField = null;
     Object.entries(errors).forEach(([field, msg]) => {
-      const el = document.getElementById(`err-${field}`);
+      const errEl = form.querySelector(`[data-error="${field}"]`);
       const input = form.querySelector(`[name="${field}"]`);
-      if (el) el.textContent = msg;
+      if (errEl) errEl.textContent = msg;
       if (input) {
         input.setAttribute('aria-invalid', 'true');
         if (!firstField) firstField = input;
@@ -87,8 +101,7 @@ export function initEnquiry() {
   }
 
   function clearErrors() {
-    form.querySelectorAll('.field__error').forEach((p) => (p.textContent = ''));
+    form.querySelectorAll('[data-error]').forEach((p) => (p.textContent = ''));
     form.querySelectorAll('[aria-invalid]').forEach((i) => i.removeAttribute('aria-invalid'));
-    statusEl.className = 'enquiry-form__status';
   }
 }

@@ -715,9 +715,12 @@ a { color: $brand; }
   color: #fff;
   border-radius: $radius;
 
+  &__intro { margin-bottom: 1.25rem; }
   h2 { margin: 0 0 0.4rem; font-size: 1.3rem; }
-  p  { margin: 0 0 1.1rem; color: #cbd5e1; max-width: 52ch; }
-  .btn--primary { background: #fff; color: $ink; &:hover { background: #e2e8f0; } }
+  &__intro p { margin: 0; color: #cbd5e1; max-width: 52ch; }
+
+  // The embedded form sits on the dark band as a white card.
+  .enquiry-form { margin: 0; }
 }
 
 // ---- Compare ----
@@ -955,6 +958,15 @@ body:has(.compare-drawer:not([hidden])) .site-footer { padding-bottom: 5rem; }
   box-shadow: $shadow-sm;
   padding: 1.5rem;
 
+  &--compact { max-width: 640px; }
+
+  &__row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0 1rem;
+    @media (min-width: 520px) { grid-template-columns: 1fr 1fr; }
+  }
+
   &__about {
     margin: 0 0 1rem;
     padding: 0.6rem 0.9rem;
@@ -971,17 +983,21 @@ body:has(.compare-drawer:not([hidden])) .site-footer { padding-bottom: 5rem; }
   }
 }
 .field {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
   margin-bottom: 1.1rem;
 
-  label { font-weight: 600; font-size: 0.85rem; }
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-weight: 600;
+    font-size: 0.85rem;
+  }
   input, textarea {
     padding: 0.65rem 0.75rem;
     border: 1px solid $line;
     border-radius: $radius-sm;
     font: inherit;
+    font-weight: 400;
     font-size: 0.95rem;
     transition: border-color 0.15s ease, box-shadow 0.15s ease;
 
@@ -989,7 +1005,7 @@ body:has(.compare-drawer:not([hidden])) .site-footer { padding-bottom: 5rem; }
     &[aria-invalid="true"] { border-color: #d92d20; box-shadow: 0 0 0 3px #fee4e2; }
   }
   textarea { resize: vertical; }
-  &__error { margin: 0; font-size: 0.82rem; color: #b42318; min-height: 1rem; }
+  &__error { margin: 0.35rem 0 0; font-size: 0.82rem; color: #b42318; min-height: 1rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

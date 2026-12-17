@@ -101,9 +101,18 @@
 		{% endif %}
 
 		<section class="enquire" id="enquire" aria-labelledby="enquire-heading">
-			<h2 id="enquire-heading">{{ __('Interested in ', 'unitmap') }}{{ unit.title }}?</h2>
-			<p>{{ __('This is a demo listing. On a live site, this is where a tour request or application form would live.', 'unitmap') }}</p>
-			<a class="btn btn--primary" href="{{ site.url }}">{{ __('Back to all units', 'unitmap') }}</a>
+			<div class="enquire__intro">
+				<h2 id="enquire-heading">{{ __('Interested in ', 'unitmap') }}{{ unit.title }}?</h2>
+				<p>{{ __('Request a tour and we’ll be in touch. Your details are saved as a private enquiry in WordPress.', 'unitmap') }}</p>
+			</div>
+			{% include "partials/enquiry-form.twig" with {
+				enquiry_url: enquiry_url,
+				nonce: nonce,
+				unit_id: unit.id,
+				unit_title: unit.title,
+				compact: true,
+				default_message: __('Hi, I’d like to schedule a tour of ', 'unitmap') ~ unit.title ~ '.'
+			} %}
 		</section>
 	</article>
 {% endblock %}

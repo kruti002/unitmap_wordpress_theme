@@ -1,0 +1,42 @@
+{#
+  Reusable tour-request / enquiry form.
+  Expects: enquiry_url, nonce, and optionally unit_id, unit_title, compact (bool).
+#}
+<form class="enquiry-form{{ compact ? ' enquiry-form--compact' : '' }}"
+      data-enquiry-form
+      data-endpoint="{{ enquiry_url }}"
+      data-nonce="{{ nonce }}"
+      novalidate>
+
+	{% if unit_title %}
+		<p class="enquiry-form__about">{{ __('About', 'unitmap') }}: <strong>{{ unit_title }}</strong></p>
+	{% endif %}
+	<input type="hidden" name="unit" value="{{ unit_id|default(0) }}">
+
+	<div class="enquiry-form__row">
+		<div class="field">
+			<label>{{ __('Your name', 'unitmap') }}
+				<input type="text" name="name" autocomplete="name" required>
+			</label>
+			<p class="field__error" data-error="name" role="alert"></p>
+		</div>
+
+		<div class="field">
+			<label>{{ __('Email', 'unitmap') }}
+				<input type="email" name="email" autocomplete="email" required>
+			</label>
+			<p class="field__error" data-error="email" role="alert"></p>
+		</div>
+	</div>
+
+	<div class="field">
+		<label>{{ __('Message', 'unitmap') }}
+			<textarea name="message" rows="4" required>{{ default_message|default('') }}</textarea>
+		</label>
+		<p class="field__error" data-error="message" role="alert"></p>
+	</div>
+
+	<button type="submit" class="btn btn--primary">{{ __('Send request', 'unitmap') }} {% include "partials/icon.twig" with { name: 'arrow' } %}</button>
+
+	<p class="enquiry-form__status" data-status role="status" aria-live="polite"></p>
+</form>

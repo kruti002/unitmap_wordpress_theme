@@ -11,37 +11,10 @@
 		<p class="property-intro__lede">{{ __('Request a tour or ask us anything. This demo stores submissions as private enquiries in WordPress.', 'unitmap') }}</p>
 	</section>
 
-	<form class="enquiry-form"
-	      id="enquiry-form"
-	      data-endpoint="{{ enquiry_url }}"
-	      data-nonce="{{ nonce }}"
-	      novalidate>
-
-		{% if unit_title %}
-			<p class="enquiry-form__about">{{ __('About', 'unitmap') }}: <strong>{{ unit_title }}</strong></p>
-		{% endif %}
-		<input type="hidden" name="unit" value="{{ unit_id }}">
-
-		<div class="field">
-			<label for="enq-name">{{ __('Your name', 'unitmap') }}</label>
-			<input type="text" id="enq-name" name="name" autocomplete="name" required aria-describedby="err-name">
-			<p class="field__error" id="err-name" role="alert"></p>
-		</div>
-
-		<div class="field">
-			<label for="enq-email">{{ __('Email', 'unitmap') }}</label>
-			<input type="email" id="enq-email" name="email" autocomplete="email" required aria-describedby="err-email">
-			<p class="field__error" id="err-email" role="alert"></p>
-		</div>
-
-		<div class="field">
-			<label for="enq-message">{{ __('Message', 'unitmap') }}</label>
-			<textarea id="enq-message" name="message" rows="5" required aria-describedby="err-message"></textarea>
-			<p class="field__error" id="err-message" role="alert"></p>
-		</div>
-
-		<button type="submit" class="btn btn--primary">{{ __('Send request', 'unitmap') }} {% include "partials/icon.twig" with { name: 'arrow' } %}</button>
-
-		<p class="enquiry-form__status" id="enquiry-status" role="status" aria-live="polite"></p>
-	</form>
+	{% include "partials/enquiry-form.twig" with {
+		enquiry_url: enquiry_url,
+		nonce: nonce,
+		unit_id: unit_id,
+		unit_title: unit_title
+	} %}
 {% endblock %}

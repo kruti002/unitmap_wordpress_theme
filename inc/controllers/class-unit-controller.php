@@ -39,6 +39,10 @@ class Unit_Controller extends Base_Controller {
 		// Floor terms for breadcrumb / linking.
 		$context['floor_terms'] = wp_get_post_terms( $post_id, 'floor' );
 
+		// Enquiry form (embedded tour request on this page).
+		$context['enquiry_url'] = esc_url_raw( rest_url( 'unitmap/v1/enquiry' ) );
+		$context['nonce']       = wp_create_nonce( 'wp_rest' );
+
 		$this->render( 'unit.twig', $context );
 	}
 }
