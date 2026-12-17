@@ -1,0 +1,15 @@
+{#
+  Inline SVG icon. Usage: {% include "partials/icon.twig" with { name: 'bed' } %}
+  Icons are decorative; aria-hidden is set so screen readers skip them.
+  Available names: bed, bath, ruler, money, calendar, floor, arrow.
+#}
+{% set paths = {
+	'bed':      '<path d="M3 7v10M3 12h18v5M21 12V9a2 2 0 0 0-2-2h-6v5M7 11a2 2 0 1 0 0-.01"/>',
+	'bath':     '<path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-3zM6 12V6a2 2 0 0 1 2-2 2 2 0 0 1 2 2M8 8h.01"/>',
+	'ruler':    '<path d="M3 15l12-12 6 6-12 12-6-6zM7.5 10.5l1.5 1.5M10.5 7.5l1.5 1.5M13.5 4.5l1.5 1.5"/>',
+	'money':    '<path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',
+	'calendar': '<path d="M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6zM3 9h18M8 2v4M16 2v4"/>',
+	'floor':    '<path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/>',
+	'arrow':    '<path d="M5 12h14M13 6l6 6-6 6"/>'
+} %}
+<svg class="icon icon--{{ name }}" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{{ paths[name]|raw }}</svg>

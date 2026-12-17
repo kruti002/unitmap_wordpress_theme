@@ -1,9 +1,9 @@
 {% extends "base.twig" %}
 
 {% block head %}
-	<meta name="description" content="{{ unit.title }} — {{ unit.beds }} bed, {{ unit.baths }} bath, {{ unit.square_feet }} sq ft at ${{ unit.rent|number_format }}/mo. {{ unit.avail_label }}.">
+	<meta name="description" content="{{ unit.title }} — {{ unit.beds_label }} bed, {{ unit.baths }} bath, {{ unit.square_feet }} sq ft at {{ unit.rent_display }}/mo. {{ unit.avail_label }}.">
 	<meta property="og:title" content="{{ unit.title }} — {{ site_name }}">
-	<meta property="og:description" content="{{ unit.beds }} bed, {{ unit.baths }} bath, {{ unit.square_feet }} sq ft, ${{ unit.rent|number_format }}/mo.">
+	<meta property="og:description" content="{{ unit.beds_label }} bed, {{ unit.baths }} bath, {{ unit.square_feet }} sq ft, {{ unit.rent_display }}/mo.">
 	<meta property="og:type" content="website">
 {% endblock %}
 
@@ -11,35 +11,88 @@
 	<nav class="breadcrumb" aria-label="{{ __('Breadcrumb', 'unitmap') }}">
 		<a href="{{ site.url }}">{{ __('All units', 'unitmap') }}</a>
 		{% for term in floor_terms %}
-			&rsaquo; <a href="{{ function('get_term_link', term) }}">{{ term.name }}</a>
+			<span aria-hidden="true">&rsaquo;</span> <a href="{{ function('get_term_link', term) }}">{{ term.name }}</a>
 		{% endfor %}
 	</nav>
 
 	<article class="unit-detail">
-		<header class="unit-detail__header">
-			<h1>{{ unit.title }}</h1>
-			<p class="unit-detail__status unit-detail__status--{{ unit.availability }}">
-				<span class="status-dot" aria-hidden="true"></span>
-				<span class="status-text">{{ unit.avail_label }}</span>
-			</p>
-		</header>
+		<div class="unit-detail__grid">
+			{# ---- Media column ---- #}
+			<div class="unit-detail__media">
+				{% if floor_plan_image_id %}
+					<figure class="unit-detail__figure">
+						{{ function('wp_get_attachment_image', floor_plan_image_id, 'large', false, { loading: 'lazy', decoding: 'async', class: 'unit-detail__image', alt: unit.title ~ ' floor plan' }) }}
+						<figcaption>{{ __('Floor plan', 'unitmap') }}</figcaption>
+					</figure>
+				{% else %}
+					<div class="unit-detail__placeholder unit-detail__placeholder--{{ unit.availability }}" role="img" aria-label="{{ __('Floor plan preview unavailable', 'unitmap') }}">
+						{% include "partials/icon.twig" with { name: 'floor' } %}
+						<span>{{ unit.title }}</span>
+					</div>
+				{% endif %}
+			</div>
 
-		{% if floor_plan_image_id %}
-			<figure class="unit-detail__figure">
-				{{ function('wp_get_attachment_image', floor_plan_image_id, 'large', false, { loading: 'lazy', decoding: 'async', class: 'unit-detail__image', alt: unit.title ~ ' floor plan' }) }}
-				<figcaption>{{ __('Floor plan', 'unitmap') }}</figcaption>
-			</figure>
-		{% endif %}
+			{# ---- Info column ---- #}
+			<div class="unit-detail__info">
+				<header class="unit-detail__header">
+					{% if unit.floor_name %}
+						<p class="unit-detail__floor">{% include "partials/icon.twig" with { name: 'floor' } %} {{ unit.floor_name }}</p>
+					{% endif %}
+					<h1>{{ unit.title }}</h1>
+					<p class="unit-detail__status unit-detail__status--{{ unit.availability }}">
+						<span class="status-dot" aria-hidden="true"></span>
+						<span class="status-text">{{ unit.avail_label }}</span>
+					</p>
+				</header>
 
-		<dl class="unit-detail__specs">
-			<div><dt>{{ __('Bedrooms', 'unitmap') }}</dt><dd>{{ unit.beds }}</dd></div>
-			<div><dt>{{ __('Bathrooms', 'unitmap') }}</dt><dd>{{ unit.baths }}</dd></div>
-			<div><dt>{{ __('Square feet', 'unitmap') }}</dt><dd>{{ unit.square_feet|number_format }}</dd></div>
-			<div><dt>{{ __('Rent', 'unitmap') }}</dt><dd>${{ unit.rent|number_format }}/mo</dd></div>
-		</dl>
+				<div class="price-card">
+					<div>
+						<p class="price-card__rent">{{ unit.rent_display }}<span> /mo</span></p>
+						{% if unit.per_sqft %}
+							<p class="price-card__persqft">${{ unit.per_sqft }} {{ __('per sq ft', 'unitmap') }}</p>
+						{% endif %}
+					</div>
+					<a class="btn btn--primary" href="#enquire">
+						{{ __('Request a tour', 'unitmap') }} {% include "partials/icon.twig" with { name: 'arrow' } %}
+					</a>
+				</div>
+
+				<ul class="stat-tiles" aria-label="{{ __('Key details', 'unitmap') }}">
+					<li class="stat-tile">
+						<span class="stat-tile__icon">{% include "partials/icon.twig" with { name: 'bed' } %}</span>
+						<span class="stat-tile__value">{{ unit.beds }}</span>
+						<span class="stat-tile__label">{{ __('Bedrooms', 'unitmap') }}</span>
+					</li>
+					<li class="stat-tile">
+						<span class="stat-tile__icon">{% include "partials/icon.twig" with { name: 'bath' } %}</span>
+						<span class="stat-tile__value">{{ unit.baths }}</span>
+						<span class="stat-tile__label">{{ __('Bathrooms', 'unitmap') }}</span>
+					</li>
+					<li class="stat-tile">
+						<span class="stat-tile__icon">{% include "partials/icon.twig" with { name: 'ruler' } %}</span>
+						<span class="stat-tile__value">{{ unit.square_feet|number_format }}</span>
+						<span class="stat-tile__label">{{ __('Square feet', 'unitmap') }}</span>
+					</li>
+					<li class="stat-tile">
+						<span class="stat-tile__icon">{% include "partials/icon.twig" with { name: 'calendar' } %}</span>
+						<span class="stat-tile__value">{{ unit.date_pretty ? unit.date_pretty : __('—', 'unitmap') }}</span>
+						<span class="stat-tile__label">{{ __('Move-in', 'unitmap') }}</span>
+					</li>
+				</ul>
+			</div>
+		</div>
 
 		{% if post.content %}
-			<div class="unit-detail__content">{{ post.content }}</div>
+			<div class="unit-detail__content">
+				<h2>{{ __('About this unit', 'unitmap') }}</h2>
+				{{ post.content }}
+			</div>
 		{% endif %}
+
+		<section class="enquire" id="enquire" aria-labelledby="enquire-heading">
+			<h2 id="enquire-heading">{{ __('Interested in ', 'unitmap') }}{{ unit.title }}?</h2>
+			<p>{{ __('This is a demo listing. On a live site, this is where a tour request or application form would live.', 'unitmap') }}</p>
+			<a class="btn btn--primary" href="{{ site.url }}">{{ __('Back to all units', 'unitmap') }}</a>
+		</section>
 	</article>
 {% endblock %}

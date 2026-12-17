@@ -58,6 +58,12 @@ if ( $wp_tests_dir && file_exists( $wp_tests_dir . '/includes/functions.php' ) )
 	if ( ! function_exists( 'date_i18n' ) ) {
 		function date_i18n( $format, $ts ) { return gmdate( $format, $ts ); }
 	}
+	if ( ! function_exists( 'number_format_i18n' ) ) {
+		function number_format_i18n( $n, $decimals = 0 ) { return number_format( (float) $n, $decimals ); }
+	}
+	if ( ! function_exists( 'get_the_terms' ) ) {
+		function get_the_terms( $id, $tax ) { return array(); }
+	}
 	if ( ! class_exists( 'WP_REST_Server' ) ) {
 		class WP_REST_Server { const READABLE = 'GET'; }
 	}

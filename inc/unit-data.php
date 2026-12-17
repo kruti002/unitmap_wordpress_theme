@@ -95,20 +95,45 @@ function get_unit_data( $post ) {
 	$shape  = (string) get_field_safe( 'map_shape_id', $id );
 
 	$state = derive_availability( $date );
+	$title = get_the_title( $id );
+
+	// Floor term (first assigned), for display.
+	$floor_name = '';
+	$terms      = get_the_terms( $id, 'floor' );
+	if ( is_array( $terms ) && ! empty( $terms ) ) {
+		$floor_name = $terms[0]->name;
+	}
+
+	// Price per square foot, rounded; 0 when sqft is unknown.
+	$per_sqft = ( $sqft > 0 ) ? round( $rent / $sqft, 2 ) : 0;
+
+	// Human move-in date, e.g. "Jan 30, 2027".
+	$date_pretty = '';
+	if ( '' !== $date ) {
+		$ts = strtotime( $date );
+		if ( $ts ) {
+			$date_pretty = date_i18n( 'M j, Y', $ts );
+		}
+	}
 
 	return array(
 		'id'            => $id,
-		'title'         => get_the_title( $id ),
+		'title'         => $title,
 		'permalink'     => get_permalink( $id ),
 		'beds'          => $beds,
+		'beds_label'    => ( 0 === $beds ) ? __( 'Studio', 'unitmap' ) : $beds,
 		'baths'         => $baths,
 		'square_feet'   => $sqft,
 		'rent'          => $rent,
+		'rent_display'  => '$' . number_format_i18n( $rent ),
+		'per_sqft'      => $per_sqft,
 		'date'          => $date,
+		'date_pretty'   => $date_pretty,
+		'floor_name'    => $floor_name,
 		'shape_id'      => '' !== $shape ? $shape : 'unit-' . $id,
 		'availability'  => $state,
 		'avail_label'   => availability_label( $state, $date ),
-		'aria_label'    => build_aria_label( get_the_title( $id ), $beds, $state, $date ),
+		'aria_label'    => build_aria_label( $title, $beds, $state, $date ),
 	);
 }
 

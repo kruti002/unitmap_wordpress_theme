@@ -5,16 +5,45 @@
 {% endblock %}
 
 {% block content %}
+	{# Derive a few summary numbers for the stats strip. #}
+	{% set available_count = units|filter(u => u.availability == 'available')|length %}
+	{% set soon_count = units|filter(u => u.availability == 'coming_soon')|length %}
+	{% set rents = units|filter(u => u.rent > 0)|map(u => u.rent) %}
+	{% set min_rent = rents is not empty ? min(rents) : 0 %}
+
 	<section class="property-intro">
+		<p class="eyebrow">{{ __('Leasing now', 'unitmap') }}</p>
 		<h1>{{ __('Available apartments', 'unitmap') }}</h1>
-		<p>{{ __('Explore the floor plan. Filter by bedrooms, rent, and move-in date.', 'unitmap') }}</p>
+		<p class="property-intro__lede">{{ __('Explore the interactive floor plan and filter by bedrooms, rent, and move-in date. Every unit is colored by availability.', 'unitmap') }}</p>
+
+		<dl class="stats-strip">
+			<div class="stats-strip__item">
+				<dt>{{ __('Total units', 'unitmap') }}</dt>
+				<dd>{{ units|length }}</dd>
+			</div>
+			<div class="stats-strip__item">
+				<dt>{{ __('Available now', 'unitmap') }}</dt>
+				<dd>{{ available_count }}</dd>
+			</div>
+			<div class="stats-strip__item">
+				<dt>{{ __('Coming soon', 'unitmap') }}</dt>
+				<dd>{{ soon_count }}</dd>
+			</div>
+			<div class="stats-strip__item">
+				<dt>{{ __('Starting at', 'unitmap') }}</dt>
+				<dd>${{ min_rent|number_format }}<span>/mo</span></dd>
+			</div>
+		</dl>
 	</section>
 
 	{% include "partials/filter-bar.twig" %}
 
 	<div class="property-layout">
 		<section class="property-map" aria-labelledby="map-heading">
-			<h2 id="map-heading" class="screen-reader-text">{{ __('Floor plan', 'unitmap') }}</h2>
+			<div class="property-map__head">
+				<h2 id="map-heading">{{ __('Floor plan', 'unitmap') }}</h2>
+				<p>{{ __('Click or press Enter on a unit to view details.', 'unitmap') }}</p>
+			</div>
 			{% include "partials/svg-map.twig" %}
 			{% include "partials/map-legend.twig" %}
 		</section>
@@ -26,7 +55,7 @@
 					{% include "partials/unit-card.twig" with { unit: unit } %}
 				{% endfor %}
 			</div>
-			<p class="unit-grid__empty" id="unit-empty" hidden>{{ __('No units match these filters.', 'unitmap') }}</p>
+			<p class="unit-grid__empty" id="unit-empty" hidden>{{ __('No units match these filters. Try widening your search.', 'unitmap') }}</p>
 		</section>
 	</div>
 {% endblock %}

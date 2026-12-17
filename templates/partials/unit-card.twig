@@ -1,14 +1,29 @@
 {# Reusable unit card. Expects `unit` (normalized array). #}
 <article class="unit-card" data-unit-id="{{ unit.id }}" data-availability="{{ unit.availability }}">
-	<h3 class="unit-card__title">
-		<a class="unit-card__link" href="{{ unit.permalink }}" aria-label="{{ unit.aria_label }}">{{ unit.title }}</a>
-	</h3>
-	<p class="unit-card__specs">
-		{{ unit.beds }} {{ __('bed', 'unitmap') }} &middot; {{ unit.baths }} {{ __('bath', 'unitmap') }} &middot; {{ unit.square_feet|number_format }} {{ __('sq ft', 'unitmap') }}
-	</p>
-	<p class="unit-card__rent">${{ unit.rent|number_format }}<span> /mo</span></p>
-	<p class="unit-card__status unit-card__status--{{ unit.availability }}">
-		<span class="status-dot" aria-hidden="true"></span>
-		<span class="status-text">{{ unit.avail_label }}</span>
-	</p>
+	<div class="unit-card__top">
+		<h3 class="unit-card__title">
+			<a class="unit-card__link" href="{{ unit.permalink }}" aria-label="{{ unit.aria_label }}">{{ unit.title }}</a>
+		</h3>
+		<p class="unit-card__status unit-card__status--{{ unit.availability }}">
+			<span class="status-dot" aria-hidden="true"></span>
+			<span class="status-text">{{ unit.avail_label }}</span>
+		</p>
+	</div>
+
+	{% if unit.floor_name %}
+		<p class="unit-card__floor">{% include "partials/icon.twig" with { name: 'floor' } %} {{ unit.floor_name }}</p>
+	{% endif %}
+
+	<ul class="unit-card__specs" aria-label="{{ __('Unit specs', 'unitmap') }}">
+		<li>{% include "partials/icon.twig" with { name: 'bed' } %} {{ unit.beds == 0 ? __('Studio', 'unitmap') : unit.beds ~ ' ' ~ __('bed', 'unitmap') }}</li>
+		<li>{% include "partials/icon.twig" with { name: 'bath' } %} {{ unit.baths }} {{ __('bath', 'unitmap') }}</li>
+		<li>{% include "partials/icon.twig" with { name: 'ruler' } %} {{ unit.square_feet|number_format }} {{ __('sq ft', 'unitmap') }}</li>
+	</ul>
+
+	<div class="unit-card__footer">
+		<p class="unit-card__rent">{{ unit.rent_display }}<span> /mo</span></p>
+		{% if unit.per_sqft %}
+			<p class="unit-card__persqft">${{ unit.per_sqft }}/{{ __('sq ft', 'unitmap') }}</p>
+		{% endif %}
+	</div>
 </article>
