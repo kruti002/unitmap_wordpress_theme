@@ -52,7 +52,7 @@
 							<p class="price-card__persqft">${{ unit.per_sqft }} {{ __('per sq ft', 'unitmap') }}</p>
 						{% endif %}
 					</div>
-					<a class="btn btn--primary" href="#enquire">
+					<a class="btn btn--primary" href="{{ site.url }}/contact/?unit={{ unit.id }}">
 						{{ __('Request a tour', 'unitmap') }} {% include "partials/icon.twig" with { name: 'arrow' } %}
 					</a>
 				</div>
@@ -81,6 +81,17 @@
 				</ul>
 			</div>
 		</div>
+
+		{% if unit.amenities is not empty %}
+			<div class="unit-detail__amenities">
+				<h2>{{ __('Amenities', 'unitmap') }}</h2>
+				<ul class="amenity-list">
+					{% for a in unit.amenities %}
+						<li class="amenity-chip">{{ a }}</li>
+					{% endfor %}
+				</ul>
+			</div>
+		{% endif %}
 
 		{% if post.content %}
 			<div class="unit-detail__content">

@@ -44,3 +44,37 @@ function register_unit_post_type() {
 	register_post_type( 'unit', $args );
 }
 add_action( 'init', __NAMESPACE__ . '\\register_unit_post_type' );
+
+/**
+ * Register the Enquiry post type to store tour/contact requests.
+ *
+ * Private (not public), admin-only, so submissions are viewable in
+ * wp-admin but never exposed on the front end or in the public REST API.
+ */
+function register_enquiry_post_type() {
+	$labels = array(
+		'name'          => __( 'Enquiries', 'unitmap' ),
+		'singular_name' => __( 'Enquiry', 'unitmap' ),
+		'edit_item'     => __( 'View Enquiry', 'unitmap' ),
+		'all_items'     => __( 'Enquiries', 'unitmap' ),
+		'menu_name'     => __( 'Enquiries', 'unitmap' ),
+	);
+
+	$args = array(
+		'labels'              => $labels,
+		'public'              => false,
+		'show_ui'             => true,
+		'show_in_menu'        => true,
+		'show_in_rest'        => false,
+		'exclude_from_search' => true,
+		'publicly_queryable'  => false,
+		'has_archive'         => false,
+		'menu_icon'           => 'dashicons-email',
+		'menu_position'       => 6,
+		'supports'            => array( 'title' ),
+		'capability_type'     => 'post',
+	);
+
+	register_post_type( 'enquiry', $args );
+}
+add_action( 'init', __NAMESPACE__ . '\\register_enquiry_post_type' );

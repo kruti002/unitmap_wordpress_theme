@@ -104,6 +104,15 @@ function get_unit_data( $post ) {
 		$floor_name = $terms[0]->name;
 	}
 
+	// Amenities (names), for display and filtering.
+	$amenities      = array();
+	$amenity_terms  = get_the_terms( $id, 'amenity' );
+	if ( is_array( $amenity_terms ) ) {
+		foreach ( $amenity_terms as $t ) {
+			$amenities[] = $t->name;
+		}
+	}
+
 	// Price per square foot, rounded; 0 when sqft is unknown.
 	$per_sqft = ( $sqft > 0 ) ? round( $rent / $sqft, 2 ) : 0;
 
@@ -130,6 +139,7 @@ function get_unit_data( $post ) {
 		'date'          => $date,
 		'date_pretty'   => $date_pretty,
 		'floor_name'    => $floor_name,
+		'amenities'     => $amenities,
 		'shape_id'      => '' !== $shape ? $shape : 'unit-' . $id,
 		'availability'  => $state,
 		'avail_label'   => availability_label( $state, $date ),

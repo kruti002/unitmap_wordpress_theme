@@ -927,6 +927,71 @@ body:has(.compare-drawer:not([hidden])) .site-footer { padding-bottom: 5rem; }
 .error-404 { max-width: 620px; padding: 2rem 0; }
 .error-404 h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 0 0 0.6rem; }
 
+// ---- Amenities ----
+.unit-detail__amenities {
+  margin-top: 1.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid $line;
+
+  h2 { font-size: 1.2rem; margin: 0 0 0.75rem; }
+}
+.amenity-list { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; margin: 0; }
+.amenity-chip {
+  padding: 0.35rem 0.8rem;
+  background: $brand-tint;
+  color: $brand-dark;
+  border: 1px solid #dbe4ff;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+// ---- Enquiry form ----
+.enquiry-form {
+  max-width: 560px;
+  background: $surface;
+  border: 1px solid $line;
+  border-radius: $radius;
+  box-shadow: $shadow-sm;
+  padding: 1.5rem;
+
+  &__about {
+    margin: 0 0 1rem;
+    padding: 0.6rem 0.9rem;
+    background: $brand-tint;
+    border-radius: $radius-sm;
+    font-size: 0.9rem;
+    color: $ink-soft;
+  }
+  &__status {
+    margin: 1rem 0 0;
+    font-size: 0.92rem;
+    &.is-success { color: var(--avail-available-ink); font-weight: 600; }
+    &.is-error { color: #b42318; font-weight: 600; }
+  }
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1.1rem;
+
+  label { font-weight: 600; font-size: 0.85rem; }
+  input, textarea {
+    padding: 0.65rem 0.75rem;
+    border: 1px solid $line;
+    border-radius: $radius-sm;
+    font: inherit;
+    font-size: 0.95rem;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+    &:focus { outline: none; border-color: $brand; box-shadow: 0 0 0 3px $brand-tint; }
+    &[aria-invalid="true"] { border-color: #d92d20; box-shadow: 0 0 0 3px #fee4e2; }
+  }
+  textarea { resize: vertical; }
+  &__error { margin: 0; font-size: 0.82rem; color: #b42318; min-height: 1rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
   .unit-card:hover, .btn:hover, .floor-card:hover { transform: none; }

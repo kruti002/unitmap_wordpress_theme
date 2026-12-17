@@ -28,6 +28,7 @@ require_once UNITMAP_DIR . '/inc/post-types.php';
 require_once UNITMAP_DIR . '/inc/taxonomies.php';
 require_once UNITMAP_DIR . '/inc/unit-data.php';
 require_once UNITMAP_DIR . '/inc/rest.php';
+require_once UNITMAP_DIR . '/inc/enquiry.php';
 
 // Page controllers.
 require_once UNITMAP_DIR . '/inc/controllers/class-base-controller.php';
@@ -36,6 +37,7 @@ require_once UNITMAP_DIR . '/inc/controllers/class-floor-controller.php';
 require_once UNITMAP_DIR . '/inc/controllers/class-floors-controller.php';
 require_once UNITMAP_DIR . '/inc/controllers/class-unit-controller.php';
 require_once UNITMAP_DIR . '/inc/controllers/class-page-controller.php';
+require_once UNITMAP_DIR . '/inc/controllers/class-contact-controller.php';
 require_once UNITMAP_DIR . '/inc/routes.php';
 
 /**

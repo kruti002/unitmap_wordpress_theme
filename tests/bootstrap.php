@@ -68,7 +68,10 @@ if ( $wp_tests_dir && file_exists( $wp_tests_dir . '/includes/functions.php' ) )
 		function get_the_terms( $id, $tax ) { return array(); }
 	}
 	if ( ! class_exists( 'WP_REST_Server' ) ) {
-		class WP_REST_Server { const READABLE = 'GET'; }
+		class WP_REST_Server {
+			const READABLE  = 'GET';
+			const CREATABLE = 'POST';
+		}
 	}
 
 	// Only load the pure-logic pieces (no CPT/REST registration side effects
@@ -85,4 +88,5 @@ if ( $wp_tests_dir && file_exists( $wp_tests_dir . '/includes/functions.php' ) )
 
 	require_once $theme_dir . '/inc/unit-data.php';
 	require_once $theme_dir . '/inc/rest.php';
+	require_once $theme_dir . '/inc/enquiry.php';
 }
