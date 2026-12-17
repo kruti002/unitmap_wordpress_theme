@@ -12,6 +12,16 @@
 	</div>
 
 	<div class="filter-bar__field">
+		<label for="filter-baths">{{ __('Bathrooms (min)', 'unitmap') }}</label>
+		<select id="filter-baths" name="baths">
+			<option value="">{{ __('Any', 'unitmap') }}</option>
+			<option value="1">1+</option>
+			<option value="1.5">1.5+</option>
+			<option value="2">2+</option>
+		</select>
+	</div>
+
+	<div class="filter-bar__field">
 		<label for="filter-max-rent">{{ __('Max rent', 'unitmap') }}</label>
 		<input type="number" id="filter-max-rent" name="max_rent" min="0" step="50" inputmode="numeric" placeholder="2000">
 	</div>
@@ -20,6 +30,22 @@
 		<label for="filter-available-after">{{ __('Available after', 'unitmap') }}</label>
 		<input type="date" id="filter-available-after" name="available_after">
 	</div>
+
+	<div class="filter-bar__field">
+		<label for="filter-sort">{{ __('Sort by', 'unitmap') }}</label>
+		<select id="filter-sort" name="sort">
+			<option value="">{{ __('Unit number', 'unitmap') }}</option>
+			<option value="rent_asc">{{ __('Rent: low to high', 'unitmap') }}</option>
+			<option value="rent_desc">{{ __('Rent: high to low', 'unitmap') }}</option>
+			<option value="size_desc">{{ __('Size: large to small', 'unitmap') }}</option>
+			<option value="size_asc">{{ __('Size: small to large', 'unitmap') }}</option>
+		</select>
+	</div>
+
+	<label class="filter-bar__toggle">
+		<input type="checkbox" id="filter-available-now" name="available_now" value="1">
+		<span>{{ __('Available now only', 'unitmap') }}</span>
+	</label>
 
 	<button type="reset" class="filter-bar__reset">{{ __('Clear', 'unitmap') }}</button>
 

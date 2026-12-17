@@ -30,21 +30,72 @@ export function initFilter() {
   };
 
   form.addEventListener('input', onChange);
+  form.addEventListener('change', onChange);
   form.addEventListener('reset', () => setTimeout(() => applyFilters(), 0));
 
-  async function applyFilters() {
+  // Restore filter state from the URL on load, then run once.
+  hydrateFromUrl();
+  // Respond to browser back/forward.
+  window.addEventListener('popstate', () => {
+    hydrateFromUrl();
+    applyFilters({ pushState: false });
+  });
+  applyFilters({ pushState: false });
+
+  // Build the query params from the current form state.
+  function buildParams() {
     const data = new FormData(form);
     const params = new URLSearchParams();
 
     const beds = data.get('beds');
+    const baths = data.get('baths');
     const maxRent = data.get('max_rent');
     const availableAfter = data.get('available_after');
+    const sort = data.get('sort');
+    const availableNow = data.get('available_now');
 
     if (beds) params.set('beds', beds);
+    if (baths) params.set('baths', baths);
     if (maxRent) params.set('max_rent', maxRent);
     if (availableAfter) params.set('available_after', availableAfter.replace(/-/g, ''));
+    if (sort) params.set('sort', sort);
+    if (availableNow) params.set('available_now', '1');
 
+    return params;
+  }
+
+  // Set form controls from the current URL's query string.
+  function hydrateFromUrl() {
+    const q = new URLSearchParams(window.location.search);
+    setValue('beds', q.get('beds'));
+    setValue('baths', q.get('baths'));
+    setValue('max_rent', q.get('max_rent'));
+    setValue('sort', q.get('sort'));
+    const after = q.get('available_after');
+    if (after && /^\d{8}$/.test(after)) {
+      setValue('available_after', `${after.slice(0, 4)}-${after.slice(4, 6)}-${after.slice(6, 8)}`);
+    } else {
+      setValue('available_after', '');
+    }
+    const now = form.querySelector('[name="available_now"]');
+    if (now) now.checked = q.get('available_now') === '1';
+  }
+
+  function setValue(name, value) {
+    const el = form.querySelector(`[name="${name}"]`);
+    if (el) el.value = value || '';
+  }
+
+  async function applyFilters({ pushState = true } = {}) {
+    const params = buildParams();
     const url = params.toString() ? `${restUrl}?${params}` : restUrl;
+
+    // Reflect filters in the page URL (shareable, back-button aware).
+    if (pushState) {
+      const qs = params.toString();
+      const newUrl = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
+      window.history.pushState(null, '', newUrl);
+    }
 
     try {
       const res = await fetch(url, { headers: { Accept: 'application/json' } });

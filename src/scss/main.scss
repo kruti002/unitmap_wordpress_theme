@@ -214,6 +214,26 @@ a { color: $brand; }
     &:hover { background: $canvas; color: $ink; border-color: #cbd5e1; }
   }
 
+  &__toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 0.9rem;
+    border: 1px solid $line;
+    border-radius: $radius-sm;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: $ink-soft;
+    cursor: pointer;
+    user-select: none;
+    background: #fff;
+    transition: border-color 0.15s ease, background 0.15s ease;
+
+    input { width: 1.05rem; height: 1.05rem; accent-color: $brand; cursor: pointer; }
+    &:hover { border-color: #cbd5e1; }
+    &:has(input:checked) { border-color: $brand; background: $brand-tint; color: $brand-dark; }
+  }
+
   &__status {
     flex-basis: 100%;
     margin: 0;
@@ -699,6 +719,109 @@ a { color: $brand; }
   p  { margin: 0 0 1.1rem; color: #cbd5e1; max-width: 52ch; }
   .btn--primary { background: #fff; color: $ink; &:hover { background: #e2e8f0; } }
 }
+
+// ---- Compare ----
+.compare-toggle {
+  margin-top: 0.75rem;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: $brand-dark;
+  background: $brand-tint;
+  border: 1px solid #dbe4ff;
+  border-radius: $radius-sm;
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+  transition: background 0.15s ease, color 0.15s ease;
+
+  &:hover { background: #e0e9ff; }
+  &.is-active { background: $brand; color: #fff; border-color: $brand; }
+}
+
+.compare-drawer {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 40;
+  background: $surface;
+  border-top: 1px solid $line;
+  box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.12);
+
+  &__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0.85rem 1.25rem;
+  }
+  &__count { font-size: 0.95rem; }
+  &__actions { display: flex; gap: 0.6rem; }
+  &__clear {
+    padding: 0.5rem 0.9rem;
+    font: inherit;
+    font-weight: 600;
+    color: $ink-soft;
+    background: none;
+    border: 1px solid $line;
+    border-radius: $radius-sm;
+    cursor: pointer;
+    &:hover { background: $canvas; }
+  }
+
+  &__panel {
+    border-top: 1px solid $line;
+    background: $canvas;
+    max-height: 60vh;
+    overflow: auto;
+  }
+  &__list {
+    display: flex;
+    gap: 1rem;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 1.25rem;
+  }
+}
+
+.compare-col {
+  flex: 1 1 0;
+  min-width: 180px;
+  background: $surface;
+  border: 1px solid $line;
+  border-radius: $radius;
+  padding: 1rem;
+
+  &__head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-bottom: 0.75rem;
+
+    a { font-weight: 700; color: $ink; text-decoration: none; }
+    a:hover { color: $brand; }
+  }
+  &__specs { list-style: none; padding: 0; margin: 0 0 0.75rem; font-size: 0.88rem; color: $ink-soft; }
+  &__specs li { padding: 0.15rem 0; }
+  &__rent { margin: 0 0 0.75rem; font-size: 1.3rem; font-weight: 800; }
+  &__remove {
+    width: 100%;
+    padding: 0.4rem;
+    font: inherit;
+    font-size: 0.82rem;
+    color: $color-leased;
+    background: none;
+    border: 1px solid $line;
+    border-radius: $radius-sm;
+    cursor: pointer;
+    &:hover { background: $canvas; color: $ink; }
+  }
+}
+// keep page content clear of the fixed drawer
+body:has(.compare-drawer:not([hidden])) .site-footer { padding-bottom: 5rem; }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }

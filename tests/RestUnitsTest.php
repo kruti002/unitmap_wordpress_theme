@@ -14,6 +14,8 @@ use PHPUnit\Framework\TestCase;
 use function UnitMap\build_units_query_args;
 use function UnitMap\derive_availability;
 use function UnitMap\sanitize_ymd;
+use function UnitMap\sanitize_sort;
+use function UnitMap\sanitize_half_step;
 use function UnitMap\build_aria_label;
 
 use const UnitMap\AVAIL_AVAILABLE;
@@ -118,6 +120,54 @@ final class RestUnitsTest extends TestCase {
 
 	public function test_past_date_is_available() {
 		$this->assertSame( AVAIL_AVAILABLE, derive_availability( '20240101', '20250101' ) );
+	}
+
+	// --- new filters: baths, available_now, sort ---
+
+	public function test_baths_filter_adds_min_decimal_clause() {
+		$args   = build_units_query_args( array( 'baths' => 1.5 ) );
+		$clause = $args['meta_query'][0];
+		$this->assertSame( 'baths', $clause['key'] );
+		$this->assertSame( 1.5, $clause['value'] );
+		$this->assertSame( '>=', $clause['compare'] );
+		$this->assertStringStartsWith( 'DECIMAL', $clause['type'] );
+	}
+
+	public function test_available_now_adds_two_date_clauses() {
+		$args = build_units_query_args( array( 'available_now' => true ) );
+		$keys = array_column( array_filter( $args['meta_query'], 'is_array' ), 'key' );
+		// Two clauses, both on availability_date (<= today and != '').
+		$this->assertCount( 2, array_keys( $keys, 'availability_date', true ) );
+	}
+
+	public function test_sort_rent_asc_sets_meta_value_num() {
+		$args = build_units_query_args( array( 'sort' => 'rent_asc' ) );
+		$this->assertSame( 'meta_value_num', $args['orderby'] );
+		$this->assertSame( 'rent', $args['meta_key'] );
+		$this->assertSame( 'ASC', $args['order'] );
+	}
+
+	public function test_sort_size_desc_sets_square_feet() {
+		$args = build_units_query_args( array( 'sort' => 'size_desc' ) );
+		$this->assertSame( 'square_feet', $args['meta_key'] );
+		$this->assertSame( 'DESC', $args['order'] );
+	}
+
+	public function test_unknown_sort_keeps_title_default() {
+		$args = build_units_query_args( array( 'sort' => 'bogus' ) );
+		$this->assertSame( 'title', $args['orderby'] );
+		$this->assertArrayNotHasKey( 'meta_key', $args );
+	}
+
+	public function test_sanitize_sort_rejects_unknown() {
+		$this->assertSame( '', sanitize_sort( 'drop table' ) );
+		$this->assertSame( 'rent_desc', sanitize_sort( 'rent_desc' ) );
+	}
+
+	public function test_sanitize_half_step_rounds_to_half() {
+		$this->assertSame( 1.5, sanitize_half_step( '1.4' ) );
+		$this->assertSame( 2.0, sanitize_half_step( 1.8 ) );
+		$this->assertSame( 0.0, sanitize_half_step( -3 ) );
 	}
 
 	// --- input sanitization ---

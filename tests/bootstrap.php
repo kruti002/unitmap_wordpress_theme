@@ -52,6 +52,9 @@ if ( $wp_tests_dir && file_exists( $wp_tests_dir . '/includes/functions.php' ) )
 	if ( ! function_exists( 'sanitize_title' ) ) {
 		function sanitize_title( $t ) { return strtolower( preg_replace( '/[^a-z0-9-]+/i', '-', (string) $t ) ); }
 	}
+	if ( ! function_exists( 'sanitize_key' ) ) {
+		function sanitize_key( $k ) { return strtolower( preg_replace( '/[^a-z0-9_\-]/i', '', (string) $k ) ); }
+	}
 	if ( ! function_exists( 'absint' ) ) {
 		function absint( $n ) { return abs( (int) $n ); }
 	}
