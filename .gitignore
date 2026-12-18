@@ -16,3 +16,6 @@ Thumbs.db
 
 # Local by WP Engine / WP runtime artifacts
 wp-config.php
+
+# Playground release ZIP (uploaded as a GitHub release asset, not committed)
+/unitmap-theme-*.zip
