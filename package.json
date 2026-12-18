@@ -1,6 +1,6 @@
 {
   "name": "unitmap-theme",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Build pipeline for the UnitMap WordPress theme (SCSS + vanilla JS).",
   "private": true,
   "scripts": {

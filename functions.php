@@ -11,7 +11,7 @@ defined( 'ABSPATH' ) || exit;
 
 define( 'UNITMAP_DIR', get_template_directory() );
 define( 'UNITMAP_URI', get_template_directory_uri() );
-define( 'UNITMAP_VERSION', '0.1.0' );
+define( 'UNITMAP_VERSION', '1.0.0' );
 
 // Composer autoload (Timber + theme classes).
 if ( file_exists( UNITMAP_DIR . '/vendor/autoload.php' ) ) {
