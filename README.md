@@ -93,15 +93,5 @@ Map page: FCP/LCP 0.9 s, TBT 0 ms, CLS 0.
 
 Accessibility: unit shapes are keyboard reachable with visible focus and ARIA labels ("Unit 204, 2 bed, Available Mar 1"); the current nav item uses `aria-current`; filter results are announced via `aria-live`; form inputs have labels with `aria-describedby` errors and focus moves to the first error on failure. Availability colors and pill text meet WCAG AA contrast. Performance: lazy-loaded images, minified bundles, a non-render-blocking web font, and per-page title/meta/Open Graph tags.
 
-## Notes on AI-assisted development
 
-AI tools scaffolded much of the theme; notable corrections made during review:
 
-1. **Stale filter values on reset** — the `reset` handler read inputs before the browser cleared them; deferred to the next tick.
-2. **Date compared as a string** — `available_after` used the default string comparison; changed to `NUMERIC` (dates stored as `Ymd`).
-3. **Unknown `trans` filter** — a template used `{{ 'bed'|trans }}`, which Timber v2 doesn't provide; replaced with the `__()` i18n function.
-4. **Duplicate ids across repeated forms** — embedding the enquiry form twice collided on `id`/`aria-describedby`; refactored to a shared partial that generates a unique id per instance.
-
-## Demo
-
-A 60-second screen recording of the map, filtering, keyboard navigation, compare drawer, and a tour request is the remaining deliverable. Screenshots of the key screens are in `docs/screenshots/`.
