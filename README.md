@@ -16,7 +16,7 @@ A Timber/Twig WordPress theme for an apartment property site. An interactive SVG
 
 ## Setup
 
-Requires Local by WP Engine (or WordPress 6.0+ / PHP 8.1+), Composer, Node 18+, and the free Advanced Custom Fields plugin.
+Requires Local by WP Engine (or WordPress 6.0+ / PHP 8.2+), Composer, Node 18+, and the free Advanced Custom Fields plugin.
 
 ```bash
 # from wp-content/themes/unitmap
@@ -72,7 +72,7 @@ POST /wp-json/unitmap/v1/enquiry        header: X-WP-Nonce   body: { name, email
 composer install && ./vendor/bin/phpunit
 ```
 
-**30 tests, 65 assertions** against PHP 8.3 / PHPUnit 9.6; all theme files pass `php -l`. CI (`.github/workflows/ci.yml`) runs the suite on PHP 8.1 / 8.2 / 8.3 and the Webpack build on every push and PR.
+**30 tests, 65 assertions** against PHP 8.3 / PHPUnit 9.6; all theme files pass `php -l`. CI (`.github/workflows/ci.yml`) runs the suite on PHP 8.2 / 8.3 and the Webpack build on every push and PR.
 
 The pure logic — `build_units_query_args()`, `derive_availability()`, `validate_enquiry()` — is tested without a database; the bootstrap stubs the few WP functions needed, or loads the full WP test suite when `WP_TESTS_DIR` is set. Coverage includes every filter and sort option (including rejecting an injection-style `sort`), the three availability states, and enquiry validation (missing/malformed fields, trimming, id coercion).
 
